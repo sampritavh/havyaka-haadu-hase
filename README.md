@@ -1,6 +1,6 @@
 # Haadu Hase (ಹಾಡು ಹಸೆ)
 
-Traditional Havyaka songs with their lyrics and recordings, arranged by occasion and region (Sagara, Sirsi, Kumta-Honnavara), for learning and singing along.
+Traditional Havyaka songs with their lyrics and recordings, arranged by occasion, for learning and singing along.
 
 It is a plain static site with no build step.
 
@@ -11,7 +11,7 @@ It is a plain static site with no build step.
 ## Add a song
 
 1. Open `songs.js` and copy one `{ ... }` block. The notes at the top explain each field.
-2. Fill in the title, occasion, region, recording link and lyrics in Kannada. The English-letter version is made automatically.
+2. Fill in the title, occasion, recording link and lyrics in Kannada. The English-letter version is made automatically.
 3. For your own recording, put the MP3 in `audio/` and use `link: 'audio/songname.mp3'`.
 4. Commit the change.
 

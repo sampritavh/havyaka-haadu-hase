@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Haadu Hase songs</title>
-<meta name="claude:search" content="A songbook website for traditional Havyaka songs in Kannada. Visitors browse by occasion such as wedding or upanayana and by region, search, listen to a recording, and read or contribute the lyrics in Kannada and English letters. Deep red with white line drawing and turmeric yellow.">
+<meta name="claude:search" content="A songbook website for traditional Havyaka songs in Kannada. Visitors browse by occasion such as wedding or upanayana, search, listen to a recording, and read or contribute the lyrics in Kannada and English letters. Deep red with white line drawing and turmeric yellow.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Kannada:wght@400;500;700&family=Tiro+Kannada&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1f0b08);--ink:light-dark(#2b0f0a,#fbeee6);--soft:light-dark(#6d4a42,#d3b3a8);--line:light-dark(#e4d0c9,#54291f);--red:#8f2416;--deep:#6d180d;--gold:#f7b90f;--link:light-dark(#8f2416,#ffc94a)}
@@ -46,7 +46,7 @@ nav .kn{font-size:24px;margin-right:auto}
 <nav><a class="kn" href="#home">ಹಾಡು ಹಸೆ</a><a href="#songs">Songs</a><a href="#help">Share a song</a></nav>
 <div class="hero"><div>
 <h1>ಹವ್ಯಕ ಹಾಡುಗಳು,<br>ಸಾಹಿತ್ಯದ ಜೊತೆಗೆ</h1>
-<p>Traditional Havyaka songs for weddings, upanayanas and festivals. Find how your region sings it, play the tune, and sing along with the words.</p>
+<p>Traditional Havyaka songs for weddings, upanayanas and festivals. Play the tune, read the words, and sing along.</p>
 </div>
 <svg viewBox="0 0 520 400" role="img" aria-label="A lit brass lamp standing on a white rice-paste floor drawing">
 <g fill="none" stroke="#fff" stroke-width="3" opacity=".9"><ellipse cx="260" cy="350" rx="246" ry="46"/><ellipse cx="260" cy="350" rx="222" ry="38"/><ellipse cx="260" cy="350" rx="150" ry="24"/>
@@ -64,8 +64,7 @@ nav .kn{font-size:24px;margin-right:auto}
 .top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
 .top h2{font-size:32px}
 #q{width:min(100%,360px);height:48px;padding:0 16px;border:2px solid var(--line);border-radius:4px;background:var(--bg);font-size:17px}
-#occ{display:flex;flex-wrap:wrap;gap:8px;margin-block:24px 16px}
-#reg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+#occ{display:flex;flex-wrap:wrap;gap:8px;margin-block:24px}
 #occ button{border:2px solid var(--line);background:none;border-radius:4px;padding:6px 16px;text-align:left;line-height:1.35}
 #occ b{display:block;font:400 19px/1.4 'Tiro Kannada',serif}
 #occ small{font-size:14px;color:var(--soft)}
@@ -81,7 +80,7 @@ nav .kn{font-size:24px;margin-right:auto}
 </style>
 <main>
 <section id="lib" class="in"><div id="songs" class="top"><h2>ಯಾವ ಹಾಡು ಬೇಕು?</h2><input id="q" type="search" placeholder="Search songs or singers" aria-label="Search songs or singers"></div>
-<div id="occ" role="group" aria-label="Occasion"></div><div id="reg" role="group" aria-label="Region"></div><ul id="list"></ul><div id="none" hidden></div></section>
+<div id="occ" role="group" aria-label="Occasion"></div><ul id="list"></ul><div id="none" hidden></div></section>
 
 <style>
 #song{padding-block:24px 64px}
@@ -121,7 +120,7 @@ footer .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 4
 footer h2{font-size:28px;margin-bottom:12px}footer p{max-width:52ch}
 @media(max-width:600px){footer .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<footer id="help"><div class="in"><div><h2>ಅಜ್ಜಿಯ ಹಾಡು ಉಳಿಸೋಣ</h2><p>Many of these songs were never written down, and every village sings them a little differently. If someone in your family knows one, record them singing it and write down the words with their name and village.</p></div>
+<footer id="help"><div class="in"><div><h2>ಅಜ್ಜಿಯ ಹಾಡು ಉಳಿಸೋಣ</h2><p>Many of these songs were never written down. If someone in your family knows one, record them singing it and write down the words with their name.</p></div>
 <div><h2>ಹಾಡಿದವರಿಗೆ ವಂದನೆ</h2><p>Recordings belong to the singers and channels who published them, and play from wherever they were first shared. If one of them is yours and you want it credited differently or removed, please say so.</p></div></div></footer>
 
 <script src="songs.js"></script>
@@ -137,21 +136,19 @@ const latin=s=>{let o='';const a=[...s.normalize('NFC').replace(/[\u200c\u200d\u
  for(let i=0;i<a.length;i++){const c=a[i];if(C[c]){o+=C[c];if(a[i+1] in M)o+=M[a[++i]];else o+='a'}
  else if(c>='೦'&&c<='೯')o+=c.charCodeAt()-0xCE6;else o+=V[c]??c}return o};
 
-let occ='all',reg='all',cur=null,vi=0,lock=null;
-const region=id=>REGIONS.find(x=>x.id===id),own=()=>(cur.recordings[vi]?.lyrics||cur.lyrics).trim();
+let occ='all',cur=null,vi=0,lock=null;
+const own=()=>(cur.recordings[vi]?.lyrics||cur.lyrics).trim();
 const key=()=>'haadu:'+cur.id+(vi?':'+vi:''),words=()=>own()||get(key()).trim();
 const ready=s=>s.lyrics.trim()||s.recordings.some(x=>x.lyrics);
-const inReg=s=>reg==='all'||s.recordings.some(x=>x.region===reg);
 // keep the phone awake while someone is singing from a song page
 async function awake(){try{if(cur&&!lock&&document.visibilityState==='visible'){lock=await navigator.wakeLock.request('screen');lock.onrelease=()=>lock=null}else if(!cur&&lock)await lock.release()}catch{}}
 function list(){
  const n=$('q').value.trim().toLowerCase();
  $('occ').innerHTML=[{id:'all',kn:'ಎಲ್ಲಾ ಹಾಡು',en:'All songs'},...OCCASIONS].map(o=>`<button data-o="${o.id}" aria-pressed="${o.id===occ}"><b>${esc(o.kn)}</b><small>${esc(o.en)}, ${o.id==='all'?SONGS.length:SONGS.filter(s=>s.occasion===o.id).length}</small></button>`).join('');
- $('reg').innerHTML=[{id:'all',en:'All regions'},...REGIONS].map(o=>`<button class="btn" data-r="${o.id}" aria-pressed="${o.id===reg}">${esc(o.kn?o.kn+' ':'')}${esc(o.en)}</button>`).join('');
- const r=SONGS.filter(s=>inReg(s)&&(occ==='all'||s.occasion===occ)&&(!n||[s.kn,s.en,s.when,s.lyrics,...s.recordings.flatMap(x=>[x.by,x.lyrics,region(x.region)?.kn,region(x.region)?.en])].join(' ').toLowerCase().includes(n)));
- $('list').innerHTML=r.map(s=>{const k=s.recordings.length;return `<li><a href="#${s.id}"><span><span class="kn">${esc(s.kn)}</span><small>${esc(s.en)}</small></span><span>${esc(s.when||OCCASIONS.find(o=>o.id===s.occasion).en)}<small>${esc([...new Set(s.recordings.map(x=>region(x.region)?.en)),...s.recordings.map(x=>x.by)].filter(Boolean).join('; '))}</small></span><span class="st">${ready(s)?'<span class="has">Words ready</span>':'Words needed'}<small>${k} recording${k===1?'':'s'}</small></span></a></li>`}).join('');
+ const r=SONGS.filter(s=>(occ==='all'||s.occasion===occ)&&(!n||[s.kn,s.en,s.when,s.lyrics,...s.recordings.flatMap(x=>[x.by,x.lyrics])].join(' ').toLowerCase().includes(n)));
+ $('list').innerHTML=r.map(s=>{const k=s.recordings.length;return `<li><a href="#${s.id}"><span><span class="kn">${esc(s.kn)}</span><small>${esc(s.en)}</small></span><span>${esc(s.when||OCCASIONS.find(o=>o.id===s.occasion).en)}<small>${esc(s.recordings.map(x=>x.by).filter(Boolean).join('; '))}</small></span><span class="st">${ready(s)?'<span class="has">Words ready</span>':'Words needed'}<small>${k} recording${k===1?'':'s'}</small></span></a></li>`}).join('');
  $('list').hidden=!r.length;$('none').hidden=!!r.length;
- $('none').innerHTML=n?'<h3>ಹಾಡು ಸಿಗಲಿಲ್ಲ</h3><p>No song matches that search. Try part of the title, in Kannada or English letters.</p>':reg!=='all'?`<h3>${esc(region(reg).kn)}: ಇನ್ನೂ ಹಾಡು ಸೇರಿಸಿಲ್ಲ</h3><p>No recording here has been marked as ${esc(region(reg).en)} yet. If you know how it is sung there, a phone recording is enough to start.</p>`:'<h3>ಇನ್ನೂ ಹಾಡು ಸೇರಿಸಿಲ್ಲ</h3><p>No songs for this occasion yet. If your family sings one, it could be the first here.</p>';
+ $('none').innerHTML=n?'<h3>ಹಾಡು ಸಿಗಲಿಲ್ಲ</h3><p>No song matches that search. Try part of the title, in Kannada or English letters.</p>':'<h3>ಇನ್ನೂ ಹಾಡು ಸೇರಿಸಿಲ್ಲ</h3><p>No songs for this occasion yet. If your family sings one, it could be the first here.</p>';
 }
 // turns a pasted link into a player: [platform, embed address, height in px or 0 for video shape]
 function player(u){
@@ -169,11 +166,11 @@ function rec(r){
  const own=name==='audio',p=own?`<audio controls loop preload="none" src="${esc(src)}"></audio>`
  :src&&self===top?`<iframe class="vid" ${px?`style="aspect-ratio:auto;height:${px}px"`:''} src="${esc(src)}" title="Recording: ${by}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`
  :`<a class="vid" ${L}><i></i>Listen on ${esc(name)}</a>`;
- return `<div class="rec">${p}<p>${esc(region(r.region)?region(r.region).en+' version. ':'')}${by}${own?'':`. <a ${L}>Open on ${esc(name)}</a>`}</p></div>`;
+ return `<div class="rec">${p}<p>${by}${own?'':`. <a ${L}>Open on ${esc(name)}</a>`}</p></div>`;
 }
 function version(i){
  vi=i;const R=cur.recordings;
- $('recs').innerHTML=(R[i]?rec(R[i]):'<p>No recording yet.</p>')+(R.length>1?'<div class="tabs">'+R.map((x,j)=>`<button class="btn" data-v="${j}" aria-pressed="${j===i}">${esc(region(x.region)?.en||x.by||'Version '+(j+1))}</button>`).join('')+'</div>':'');
+ $('recs').innerHTML=(R[i]?rec(R[i]):'<p>No recording yet.</p>')+(R.length>1?'<div class="tabs">'+R.map((x,j)=>`<button class="btn" data-v="${j}" aria-pressed="${j===i}">${esc(x.by||'Recording '+(j+1))}</button>`).join('')+'</div>':'');
  $('ta').value=get(key());text('kn');
 }
 function text(m){
@@ -190,10 +187,9 @@ function route(){
  $('song').hidden=!cur;$('lib').hidden=!!cur;
  if(!cur){awake();$('recs').innerHTML='';list();if(h==='songs')$('songs').scrollIntoView();else if(h==='home')scrollTo(0,0);return}
  $('t').textContent=cur.kn;$('sub').textContent=[cur.en,OCCASIONS.find(o=>o.id===cur.occasion).en,cur.when].filter(Boolean).join(' · ');
- const v=cur.recordings.findIndex(x=>x.region===reg);version(v<0?0:v);awake();$('song').scrollIntoView();
+ version(0);awake();$('song').scrollIntoView();
 }
 $('occ').onclick=e=>{const b=e.target.closest('button');if(b){occ=b.dataset.o;list();$('occ').querySelector(`[data-o=${occ}]`).focus()}};
-$('reg').onclick=e=>{const b=e.target.closest('button');if(b){reg=b.dataset.r;list();$('reg').querySelector(`[data-r=${reg}]`).focus()}};
 $('recs').onclick=e=>{const b=e.target.closest('[data-v]');if(b)version(+b.dataset.v)};
 let z=+get('haadu-size')||1;const size=d=>{z=Math.min(2,Math.max(.8,z+d));document.documentElement.style.setProperty('--z',z);put('haadu-size',z)};size(0);
 $('z-').onclick=()=>size(-.15);$('z+').onclick=()=>size(.15);document.addEventListener('visibilitychange',awake);
